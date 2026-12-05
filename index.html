@@ -699,6 +699,14 @@
       box-shadow: 0 4px 20px rgba(0,102,255,0.3);
     }
     .cert-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,102,255,0.45); }
+    .cert-btn.disabled {
+      background: none;
+      border: 1.5px solid var(--light);
+      color: var(--gray);
+      box-shadow: none;
+      cursor: default;
+    }
+    .cert-btn.disabled:hover { transform: none; box-shadow: none; }
 
 
     /* ── VEILLE TECHNOLOGIQUE ── */
@@ -1346,9 +1354,9 @@
           <span class="cert-logo-text">PIX</span>
         </div>
         <div class="cert-body">
-          <div class="cert-tag">Compétences numériques</div>
+          <div class="cert-tag">Compétences numériques · En cours</div>
           <h3>Certification PIX</h3>
-          <p>Certification publique qui atteste du niveau de compétences numériques : maîtrise des outils, protection des données, communication et résolution de problèmes dans un environnement numérique.</p>
+          <p>Certification publique qui atteste du niveau de compétences numériques : maîtrise des outils, protection des données, communication et résolution de problèmes dans un environnement numérique. Je prépare actuellement cette certification.</p>
         </div>
         <div class="cert-footer">
           <span class="tech-badge">Informations & données</span>
@@ -1358,8 +1366,10 @@
           <span class="tech-badge">Environnement numérique</span>
         </div>
         <div class="cert-action">
-          <!-- Mets ton PDF officiel à côté de index.html et nomme-le certification-pix.pdf -->
-          <a href="certification-pix.pdf" target="_blank" rel="noopener" class="cert-btn">📄 Voir ma certification PIX</a>
+          <!-- QUAND TU AURAS TA CERTIFICATION PIX : remplace la ligne ci-dessous par
+               <a href="certification-pix.pdf" target="_blank" rel="noopener" class="cert-btn">📄 Voir ma certification PIX</a>
+               et mets le PDF (nommé certification-pix.pdf) à côté de index.html -->
+          <span class="cert-btn disabled">📄 Certification bientôt disponible</span>
         </div>
       </div>
 
