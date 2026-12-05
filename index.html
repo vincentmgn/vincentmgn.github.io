@@ -44,6 +44,8 @@
     [data-theme="dark"] .project-thumb.t1 { background: linear-gradient(135deg, #1e2a3a 0%, #162040 100%); }
     [data-theme="dark"] .project-thumb.t2 { background: linear-gradient(135deg, #1a2e1a 0%, #102510 100%); }
     [data-theme="dark"] .project-thumb.t3 { background: linear-gradient(135deg, #2e1a1a 0%, #251010 100%); }
+    [data-theme="dark"] .project-thumb.t4 { background: linear-gradient(135deg, #2e2314 0%, #261a0c 100%); }
+    [data-theme="dark"] .project-thumb.t6 { background: linear-gradient(135deg, #12262b 0%, #0c1c20 100%); }
     [data-theme="dark"] .tech-badge { background: #222; border-color: #333; }
     [data-theme="dark"] footer { background: #080808; color: #444; }
     [data-theme="dark"] .hero-title .outline { -webkit-text-stroke: 2px var(--black); }
@@ -487,6 +489,7 @@
     .skill-card:hover::before { height: 100%; }
     .skill-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.09); border-color: var(--blue-light); }
     .skill-icon { font-size: 1.8rem; margin-bottom: 1.2rem; display: block; }
+    .skill-icon svg { display: block; }
     .skill-card h3 {
       font-family: 'Syne', sans-serif;
       font-size: 1.05rem;
@@ -523,6 +526,19 @@
     .project-thumb.t1 { background: linear-gradient(135deg, #e0ebff 0%, #c7d9ff 100%); }
     .project-thumb.t2 { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); }
     .project-thumb.t3 { background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); }
+    .project-thumb.t4 { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); }
+    .project-thumb.t6 { background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%); }
+
+    .project-logos {
+      position: relative;
+      z-index: 1;
+      width: 78%;
+      max-width: 260px;
+      color: var(--blue);
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.12));
+      transition: transform 0.3s;
+    }
+    .project-card:hover .project-logos { transform: scale(1.06); }
 
     .project-thumb-icon {
       font-size: 4rem;
@@ -569,6 +585,41 @@
       color: var(--gray);
       letter-spacing: 0.04em;
     }
+
+    /* ── ONGLETS PROJETS ── */
+    .project-tabs { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .project-tab {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.8rem 1.5rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--light);
+      background: var(--white);
+      color: var(--gray);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .project-tab:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+    .project-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 4px 20px rgba(0,102,255,0.3); }
+    .project-panel { display: none; }
+    .project-panel.active { display: block; animation: fadeUp 0.5s ease both; }
+    .project-empty {
+      border-style: dashed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.6rem;
+      padding: 3rem 1.8rem;
+      min-height: 280px;
+      background: transparent;
+    }
+    .project-empty:hover { transform: none; box-shadow: none; }
+    .project-empty .project-thumb-icon { font-size: 2.6rem; }
+    .project-empty h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .project-empty p { font-size: 0.85rem; color: var(--gray); line-height: 1.65; max-width: 320px; }
 
     /* ── CERTIFICATIONS ── */
     #certifications { background: var(--white); }
@@ -661,6 +712,30 @@
       max-width: 640px;
       font-weight: 300;
       margin-bottom: 3rem;
+    }
+    .veille-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .veille-question {
+      border-left: 3px solid var(--blue);
+      background: var(--off);
+      border-radius: 0 12px 12px 0;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 3rem;
+      max-width: 760px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+    .veille-question-label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
     }
     .veille-action { margin-top: 2.5rem; }
     .veille-action .timeline-btn { margin-top: 0; }
@@ -1056,6 +1131,30 @@
         <p>Assistance utilisateurs, diagnostic de pannes et maintenance du parc informatique.</p>
       </div>
       <div class="skill-card reveal">
+        <span class="skill-icon">
+          <svg viewBox="0 0 23 23" width="32" height="32" role="img" aria-label="Logo Microsoft" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="11" height="11" fill="#F25022"/>
+            <rect x="12" y="0" width="11" height="11" fill="#7FBA00"/>
+            <rect x="0" y="12" width="11" height="11" fill="#00A4EF"/>
+            <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
+          </svg>
+        </span>
+        <h3>Outils Microsoft</h3>
+        <p>Utilisation des outils Microsoft : Outlook, Teams, OneDrive et Excel, avec accompagnement des utilisateurs dans leur prise en main.</p>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">
+          <svg viewBox="0 0 48 48" width="32" height="32" role="img" aria-label="Logo Google" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+        </span>
+        <h3>Outils Google</h3>
+        <p>Connaissance de l'environnement Google : Gmail, Google Chat et Google Drive, ainsi que leur migration vers Microsoft.</p>
+      </div>
+      <div class="skill-card reveal">
         <span class="skill-icon">🎫</span>
         <h3>Gestion de tickets</h3>
         <p>Prise en charge des demandes utilisateurs, qualification, priorisation et suivi des incidents jusqu'à leur résolution.</p>
@@ -1075,23 +1174,33 @@
       <h2 class="section-title">Veille technologique</h2>
     </div>
     <p class="veille-intro reveal">
-      Dans le cadre de ma formation BTS SIO, je réalise une veille technologique pour suivre l'actualité des réseaux, des systèmes et de la sécurité informatique, et garder mes connaissances à jour.
+      Mon sujet de veille porte sur le Zero Trust : un modèle de sécurité qui part du principe qu'aucun accès n'est fiable par défaut. Je m'intéresse en particulier à l'authentification multifacteur (MFA), que j'utilise au quotidien pour sécuriser les comptes des utilisateurs.
     </p>
+    <div class="veille-tags reveal">
+      <span class="tech-badge">Zero Trust</span>
+      <span class="tech-badge">MFA / 2FA</span>
+      <span class="tech-badge">Entra ID</span>
+      <span class="tech-badge">Accès conditionnels</span>
+    </div>
+    <blockquote class="veille-question reveal">
+      <span class="veille-question-label">Problématique</span>
+      En quoi le modèle Zero Trust, appuyé par l'authentification multifacteur, renforce-t-il la sécurité des accès en entreprise ?
+    </blockquote>
     <div class="skills-grid">
       <div class="skill-card reveal">
-        <span class="skill-icon">🔎</span>
-        <h3>Collecter</h3>
-        <p>Suivi régulier de sources fiables : sites spécialisés, publications officielles et actualités du secteur.</p>
+        <span class="skill-icon">🛡️</span>
+        <h3>Les principes du Zero Trust</h3>
+        <p>Ne jamais faire confiance par défaut, vérifier chaque accès et donner le minimum de droits nécessaires, à la place d'un réseau d'entreprise « de confiance ».</p>
       </div>
       <div class="skill-card reveal">
-        <span class="skill-icon">🗂️</span>
-        <h3>Trier & analyser</h3>
-        <p>Sélection des informations pertinentes, vérification des sources et analyse de leur intérêt pour mon domaine.</p>
+        <span class="skill-icon">🔐</span>
+        <h3>L'authentification multifacteur</h3>
+        <p>Méthodes (SMS, application d'authentification, clés physiques), limites et attaques qui cherchent à la contourner.</p>
       </div>
       <div class="skill-card reveal">
-        <span class="skill-icon">📰</span>
-        <h3>Synthétiser</h3>
-        <p>Rédaction de synthèses claires pour garder une trace de ce que j'apprends et pouvoir le partager.</p>
+        <span class="skill-icon">🏢</span>
+        <h3>Mise en œuvre en entreprise</h3>
+        <p>Accès conditionnels, impact sur les utilisateurs et accompagnement pour que la sécurité reste simple à utiliser.</p>
       </div>
     </div>
     <div class="veille-action reveal">
@@ -1108,6 +1217,13 @@
       <div class="section-label">Ce sur quoi j'ai travaillé</div>
       <h2 class="section-title">Projets</h2>
     </div>
+    <div class="project-tabs reveal" role="tablist" aria-label="Catégories de projets">
+      <button class="project-tab active" role="tab" aria-selected="true" data-target="projets-scolaires">🎓 Projets scolaires</button>
+      <button class="project-tab" role="tab" aria-selected="false" data-target="projets-pro">🏢 Projets professionnels</button>
+    </div>
+
+    <!-- PROJETS SCOLAIRES -->
+    <div class="project-panel active" id="projets-scolaires" role="tabpanel">
     <div class="projects-grid">
       <div class="project-card reveal">
         <div class="project-thumb t1">
@@ -1152,6 +1268,65 @@
           <span class="tech-badge">pfSense</span>
           <span class="tech-badge">Firewall</span>
           <span class="tech-badge">VPN</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- PROJETS PROFESSIONNELS -->
+    <div class="project-panel" id="projets-pro" role="tabpanel">
+      <div class="projects-grid">
+        <!-- Pour ajouter un autre projet pro : copie la carte ci-dessous, colle-la à la suite et modifie le texte. -->
+        <div class="project-card reveal">
+          <div class="project-thumb t4">
+            <!-- Logo Google → flèche → logo Microsoft -->
+            <svg class="project-logos" viewBox="0 0 240 88" role="img" aria-label="Migration de Google vers Microsoft" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(14,17) scale(1.1)">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </g>
+              <g class="project-logos-arrow" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="78" y1="44" x2="148" y2="44"/>
+                <polyline points="136,32 150,44 136,56"/>
+              </g>
+              <rect x="172" y="17" width="25" height="25" fill="#F25022"/>
+              <rect x="200" y="17" width="25" height="25" fill="#7FBA00"/>
+              <rect x="172" y="45" width="25" height="25" fill="#00A4EF"/>
+              <rect x="200" y="45" width="25" height="25" fill="#FFB900"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tag">Migration · Viessmann</div>
+            <h3>Migration Google vers Microsoft</h3>
+            <p>Migration des services Google vers Microsoft au sein de l'entreprise : Gmail vers Outlook, Google Chat vers Teams et Google Drive vers OneDrive. Rédaction de communiqués à destination des utilisateurs et accompagnement pour les guider pendant la transition.</p>
+          </div>
+          <div class="project-footer">
+            <span class="tech-badge">Gmail → Outlook</span>
+            <span class="tech-badge">Chat → Teams</span>
+            <span class="tech-badge">Drive → OneDrive</span>
+            <span class="tech-badge">Communication</span>
+            <span class="tech-badge">Accompagnement utilisateurs</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb t6">
+            <span class="project-thumb-icon">📱</span>
+          </div>
+          <div class="project-body">
+            <div class="project-tag">Gestion de parc · Viessmann</div>
+            <h3>Récupération et suivi des iPads</h3>
+            <p>Récupération des iPads auprès de chaque utilisateur : rédaction des communiqués de demande de retour, suivi de chaque appareil dans un grand tableau Excel, et démarches auprès d'Apple pour les iPads verrouillés, avec envoi des factures justificatives.</p>
+          </div>
+          <div class="project-footer">
+            <span class="tech-badge">iPad</span>
+            <span class="tech-badge">Excel</span>
+            <span class="tech-badge">Apple</span>
+            <span class="tech-badge">Communication</span>
+            <span class="tech-badge">Suivi</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1309,6 +1484,21 @@
       });
     });
 
+
+    // ── ONGLETS PROJETS ──
+    const projectTabs = document.querySelectorAll('.project-tab');
+    const projectPanels = document.querySelectorAll('.project-panel');
+    projectTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        projectTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        projectPanels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        const panel = document.getElementById(tab.dataset.target);
+        panel.classList.add('active');
+        panel.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      });
+    });
 
     // ── MENTIONS LÉGALES ──
     const legalModal = document.getElementById('legalModal');
