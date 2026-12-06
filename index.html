@@ -598,6 +598,36 @@
       letter-spacing: 0.04em;
     }
 
+    /* ── CATÉGORIES DE PROJETS ── */
+    .project-cat {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.5rem;
+    }
+    .project-cat:not(:first-child) { margin-top: 3.5rem; }
+    .project-cat::after { content: ''; flex: 1; height: 1px; background: var(--light); }
+    .project-cat-icon { font-size: 1.4rem; }
+    .project-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .project-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+    .project-card.compact { display: flex; flex-direction: column; }
+    .project-card.compact .project-body { flex: 1; padding-top: 1.8rem; }
+    .project-card.compact .project-footer { padding-top: 0.8rem; }
+    .project-docs { padding: 0.4rem 1.8rem 0.2rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .project-docs .timeline-btn { margin-top: 0; }
+
     /* ── ONGLETS PROJETS ── */
     .project-tabs { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
     .project-tab {
@@ -1245,45 +1275,159 @@
 
     <!-- PROJETS SCOLAIRES -->
     <div class="project-panel active" id="projets-scolaires" role="tabpanel">
+    <h3 class="project-cat reveal"><span class="project-cat-icon">🖧</span> Réseaux</h3>
     <div class="projects-grid">
-      <div class="project-card reveal">
-        <div class="project-thumb t1">
-          <span class="project-thumb-icon">🖧</span>
-        </div>
+      <div class="project-card compact reveal">
         <div class="project-body">
-          <div class="project-tag">Réseau</div>
-          <h3>Infrastructure réseau</h3>
-          <p>Mise en place d'une infrastructure réseau complète avec segmentation VLAN, routage inter-VLAN et sécurisation des accès.</p>
+          <div class="project-pills"><span class="project-pill">Procédure</span><span class="project-pill">TP</span></div>
+          <h3>Routage inter-VLAN avec Router-on-a-Stick</h3>
+          <p>Mise en place d'un trunk 802.1Q entre un switch et un routeur, configuration des sous-interfaces et vérification que deux VLANs peuvent communiquer.</p>
+        </div>
+        <div class="project-docs">
+            <a href="procedure-router-on-a-stick.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir la procédure (PDF)</a>
+            <a href="packet-tracer-router-on-a-stick.pkt" download class="timeline-btn doc-btn">🧩 Fichier Packet Tracer (.pkt)</a>
         </div>
         <div class="project-footer">
           <span class="tech-badge">Cisco</span>
           <span class="tech-badge">VLAN</span>
-          <span class="tech-badge">TCP/IP</span>
+          <span class="tech-badge">802.1Q</span>
         </div>
       </div>
-      <div class="project-card reveal">
-        <div class="project-thumb t2">
-          <span class="project-thumb-icon">🖥️</span>
-        </div>
+      <div class="project-card compact reveal">
         <div class="project-body">
-          <div class="project-tag">Système</div>
-          <h3>Active Directory</h3>
-          <p>Déploiement d'un domaine Windows Server avec Active Directory, gestion des GPO et des comptes utilisateurs.</p>
+          <div class="project-pills"><span class="project-pill">Procédure</span><span class="project-pill">TP</span></div>
+          <h3>Routage statique entre deux sites</h3>
+          <p>Ajout de routes statiques pour relier deux sites par un lien WAN, puis contrôle du résultat avec show ip route, ping et tracert.</p>
+        </div>
+        <div class="project-docs">
+            <a href="procedure-routage-statique.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir la procédure (PDF)</a>
+            <a href="packet-tracer-routage-statique.pkt" download class="timeline-btn doc-btn">🧩 Fichier Packet Tracer (.pkt)</a>
+        </div>
+        <div class="project-footer">
+          <span class="tech-badge">Cisco</span>
+          <span class="tech-badge">Routage statique</span>
+        </div>
+      </div>
+      <div class="project-card compact reveal">
+        <div class="project-body">
+          <div class="project-pills"><span class="project-pill">Procédure</span><span class="project-pill">TP</span></div>
+          <h3>Service DHCP avec inter-VLAN</h3>
+          <p>Configuration d'un routeur en serveur DHCP pour plusieurs VLANs : adresses exclues, un pool par VLAN et contrôle des baux attribués.</p>
+        </div>
+        <div class="project-docs">
+            <a href="procedure-dhcp-inter-vlan.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir la procédure (PDF)</a>
+            <a href="packet-tracer-dhcp-inter-vlan.pkt" download class="timeline-btn doc-btn">🧩 Fichier Packet Tracer (.pkt)</a>
+        </div>
+        <div class="project-footer">
+          <span class="tech-badge">Cisco</span>
+          <span class="tech-badge">DHCP</span>
+          <span class="tech-badge">VLAN</span>
+        </div>
+      </div>
+      <div class="project-card compact reveal">
+        <div class="project-body">
+          <div class="project-pills"><span class="project-pill">TP</span></div>
+          <h3>Mise en place d'un réseau d'entreprise</h3>
+          <p>TP de synthèse : plan d'adressage, VLAN avec VTP, DHCP, point d'accès Wi-Fi, routage entre trois sites, DNS et serveur web.</p>
+        </div>
+        <div class="project-docs">
+            <a href="tp-reseau-entreprise.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir le TP (PDF)</a>
+            <a href="packet-tracer-reseau-entreprise.pkt" download class="timeline-btn doc-btn">🧩 Fichier Packet Tracer (.pkt)</a>
+        </div>
+        <div class="project-footer">
+          <span class="tech-badge">Cisco</span>
+          <span class="tech-badge">VLAN</span>
+          <span class="tech-badge">VTP</span>
+          <span class="tech-badge">DHCP</span>
+          <span class="tech-badge">DNS</span>
+        </div>
+      </div>
+      <div class="project-card compact reveal">
+        <div class="project-body">
+          <div class="project-pills"><span class="project-pill">TP</span></div>
+          <h3>Parc informatique BYFECT</h3>
+          <p>Conception du réseau d'un organisme de formation : inventaire des équipements, segmentation en réseau local et externe, pare-feu et plan d'adressage.</p>
+        </div>
+        <div class="project-docs">
+            <a href="document-parc-byfect.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir le document (PDF)</a>
+        </div>
+        <div class="project-footer">
+          <span class="tech-badge">Conception</span>
+          <span class="tech-badge">Plan d'adressage</span>
+        </div>
+      </div>
+      <div class="project-card compact reveal">
+        <div class="project-body">
+          <div class="project-pills"><span class="project-pill">TP</span><span class="project-pill">Compte rendu</span></div>
+          <h3>Compte rendu — Réseau Campus</h3>
+          <p>Réseau d'établissement en routage dynamique OSPF : découpage VLSM, configuration des routeurs, DHCP et tests de connectivité.</p>
+        </div>
+        <div class="project-docs">
+            <a href="compte-rendu-reseau-campus.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir le compte rendu (PDF)</a>
+        </div>
+        <div class="project-footer">
+          <span class="tech-badge">OSPF</span>
+          <span class="tech-badge">VLSM</span>
+          <span class="tech-badge">DHCP</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="project-cat reveal"><span class="project-cat-icon">🖥️</span> Système</h3>
+    <div class="projects-grid">
+      <div class="project-card compact reveal">
+        <div class="project-body">
+          <div class="project-pills"><span class="project-pill">Procédure</span></div>
+          <h3>Création d'une unité d'organisation et déploiement d'utilisateurs</h3>
+          <p>Organisation de l'annuaire Active Directory : création d'une unité d'organisation, d'une sous-OU « Direction » et d'un compte utilisateur associé.</p>
+        </div>
+        <div class="project-docs">
+            <a href="procedure-ad-unite-organisation.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir la procédure (PDF)</a>
         </div>
         <div class="project-footer">
           <span class="tech-badge">Windows Server</span>
-          <span class="tech-badge">AD</span>
-          <span class="tech-badge">GPO</span>
+          <span class="tech-badge">Active Directory</span>
         </div>
       </div>
-      <div class="project-card reveal">
-        <div class="project-thumb t3">
-          <span class="project-thumb-icon">🔒</span>
-        </div>
+      <div class="project-card compact reveal">
         <div class="project-body">
-          <div class="project-tag">Sécurité</div>
+          <div class="project-pills"><span class="project-pill">Procédure</span></div>
+          <h3>Création d'un utilisateur AD et ouverture de session sur un poste client</h3>
+          <p>Création d'un compte sur le contrôleur de domaine, puis première connexion depuis un poste client Windows joint au domaine.</p>
+        </div>
+        <div class="project-docs">
+            <a href="procedure-ad-utilisateur.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir la procédure (PDF)</a>
+        </div>
+        <div class="project-footer">
+          <span class="tech-badge">Windows Server</span>
+          <span class="tech-badge">Active Directory</span>
+        </div>
+      </div>
+      <div class="project-card compact reveal">
+        <div class="project-body">
+          <div class="project-pills"><span class="project-pill">TP</span></div>
+          <h3>TP AGDLP — Gestion des droits d'accès</h3>
+          <p>Application de la méthode AGDLP sous Windows Server : unités d'organisation, comptes, groupes globaux et de domaine local, permissions NTFS, partage réseau et tests d'accès.</p>
+        </div>
+        <div class="project-docs">
+            <a href="tp-agdlp.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir le TP (PDF)</a>
+        </div>
+        <div class="project-footer">
+          <span class="tech-badge">Windows Server</span>
+          <span class="tech-badge">AGDLP</span>
+          <span class="tech-badge">NTFS</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="project-cat reveal"><span class="project-cat-icon">🔒</span> Pare-feu</h3>
+    <div class="projects-grid">
+      <div class="project-card compact reveal">
+        <div class="project-body">
+          <div class="project-pills"><span class="project-pill">Procédure</span><span class="project-pill">TP</span></div>
           <h3>Pare-feu pfSense</h3>
           <p>Configuration d'un pare-feu pfSense pour sécuriser un réseau d'entreprise avec règles de filtrage et monitoring du trafic.</p>
+        </div>
+        <div class="project-docs">
+            <a href="procedure-pfsense.pdf" target="_blank" rel="noopener" class="timeline-btn doc-btn">📄 Voir la procédure (PDF)</a>
         </div>
         <div class="project-footer">
           <span class="tech-badge">pfSense</span>
@@ -1292,6 +1436,8 @@
         </div>
       </div>
     </div>
+    <!-- Pour ajouter un projet : copie une carte "project-card compact" dans la bonne catégorie.
+         Pour une nouvelle catégorie : copie un bloc "project-cat" + "projects-grid". -->
     </div>
 
     <!-- PROJETS PROFESSIONNELS -->
@@ -1640,6 +1786,20 @@
         document.getElementById('themeToggleMobile').addEventListener('click', () => setTimeout(readColor, 50));
       }
     })();
+
+    // ── DOCUMENTS DES PROJETS : grisés tant que le fichier n'est pas en ligne ──
+    if (location.protocol !== 'file:') {
+      document.querySelectorAll('.doc-btn').forEach(a => {
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(r => {
+          if (!r.ok) {
+            const span = document.createElement('span');
+            span.className = 'timeline-btn disabled';
+            span.textContent = a.textContent.replace(/\s*\(.*\)/, '') + ' — bientôt';
+            a.replaceWith(span);
+          }
+        }).catch(() => {});
+      });
+    }
 
     // ── MENTIONS LÉGALES ──
     const legalModal = document.getElementById('legalModal');
