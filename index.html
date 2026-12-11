@@ -787,6 +787,29 @@
       color: var(--blue);
       margin-bottom: 0.5rem;
     }
+    .veille-blocks { display: grid; gap: 0.9rem; margin-bottom: 2.5rem; }
+    .veille-block { background: var(--off); border: 1px solid var(--light); border-radius: 12px; transition: border-color .2s, box-shadow .2s; }
+    [data-theme="dark"] .veille-block { background: #1a1a1a; }
+    .veille-block:hover, .veille-block[open] { border-color: var(--blue-light); box-shadow: 0 8px 28px rgba(0,0,0,0.06); }
+    .veille-block summary { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem; cursor: pointer; list-style: none; }
+    .veille-block summary::-webkit-details-marker { display: none; }
+    .veille-block summary::after { content: '+'; margin-left: auto; font-size: 1.5rem; color: var(--blue); transition: transform .25s; }
+    .veille-block[open] summary::after { transform: rotate(45deg); }
+    .veille-block .skill-icon { margin: 0; font-size: 1.6rem; }
+    .vb-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.02rem; color: var(--black); display: flex; flex-direction: column; }
+    .vb-title small { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 0.8rem; color: var(--gray); margin-top: 0.15rem; }
+    .vb-body { padding: 0 1.4rem 1.3rem 4.1rem; }
+    .vb-body p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; margin-bottom: 0.8rem; }
+    .vb-link { display: block; font-size: 0.85rem; color: var(--blue); text-decoration: none; margin-top: 0.4rem; font-weight: 500; }
+    .vb-link:hover { text-decoration: underline; }
+    .veille-sub { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-bottom: 1rem; color: var(--black); }
+    .veille-sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.9rem; }
+    .veille-sources a { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.2rem; background: var(--off); border: 1px solid var(--light); border-radius: 12px; text-decoration: none; color: var(--black); transition: transform .2s, border-color .2s; }
+    [data-theme="dark"] .veille-sources a { background: #1a1a1a; }
+    .veille-sources a:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .veille-sources strong { font-family: 'Space Grotesk', sans-serif; color: var(--blue); }
+    .veille-sources span { font-size: 0.82rem; color: var(--gray); }
+    @media (max-width: 600px) { .vb-body { padding: 0 1.2rem 1.2rem; } }
     .veille-action { margin-top: 2.5rem; }
     .veille-action .timeline-btn { margin-top: 0; }
 
@@ -1237,28 +1260,54 @@
       <span class="veille-question-label">Problématique</span>
       En quoi le modèle Zero Trust, appuyé par l'authentification multifacteur, renforce-t-il la sécurité des accès en entreprise ?
     </blockquote>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <span class="skill-icon">🛡️</span>
-        <h3>Les principes du Zero Trust</h3>
-        <p>Ne jamais faire confiance par défaut, vérifier chaque accès et donner le minimum de droits nécessaires, à la place d'un réseau d'entreprise « de confiance ».</p>
-      </div>
-      <div class="skill-card reveal">
-        <span class="skill-icon">🔐</span>
-        <h3>L'authentification multifacteur</h3>
-        <p>Méthodes (SMS, application d'authentification, clés physiques), limites et attaques qui cherchent à la contourner.</p>
-      </div>
-      <div class="skill-card reveal">
-        <span class="skill-icon">🏢</span>
-        <h3>Mise en œuvre en entreprise</h3>
-        <p>Accès conditionnels, impact sur les utilisateurs et accompagnement pour que la sécurité reste simple à utiliser.</p>
-      </div>
+    <div class="veille-blocks">
+      <details class="veille-block reveal" open>
+        <summary><span class="skill-icon">🧭</span><span class="vb-title">Introduction et méthode<small>Pourquoi ce sujet, comment je fais ma veille</small></span></summary>
+        <div class="vb-body">
+          <p>J'ai choisi ce sujet parce que je gère déjà la double authentification (2FA, Google Authenticator) auprès des utilisateurs de mon entreprise. Ma veille s'appuie sur des sources officielles (ANSSI, CNIL, FIDO Alliance) et sur un site d'actualité (IT-Connect), que je consulte régulièrement et que je note dans un tableau de suivi.</p>
+        </div>
+      </details>
+      <details class="veille-block reveal">
+        <summary><span class="skill-icon">🛡️</span><span class="vb-title">1. Le modèle Zero Trust<small>« Ne jamais faire confiance, toujours vérifier »</small></span></summary>
+        <div class="vb-body">
+          <p>Le Zero Trust abandonne l'idée d'un réseau interne « de confiance ». Chaque accès est vérifié (identité, appareil, contexte), avec le minimum de droits nécessaires, comme si le réseau était déjà compromis.</p>
+          <a class="vb-link" href="https://cyber.gouv.fr/sites/default/files/2021/04/anssi-avis_scientifiques_et_techniques-modele_zero_trust.pdf" target="_blank" rel="noopener">ANSSI : avis sur le modèle Zero Trust (PDF) ↗</a>
+        </div>
+      </details>
+      <details class="veille-block reveal">
+        <summary><span class="skill-icon">🔐</span><span class="vb-title">2. Le MFA et ses limites<small>Méthodes, attaques, recommandations</small></span></summary>
+        <div class="vb-body">
+          <p>Le MFA combine plusieurs facteurs (mot de passe, application, clé physique). Les SMS sont les plus faibles ; les applications comme Google Authenticator sont meilleures, mais des attaques existent, par exemple la « fatigue MFA » où l'on envoie des notifications jusqu'à ce que l'utilisateur accepte.</p>
+          <a class="vb-link" href="https://cyber.gouv.fr/publications/recommandations-relatives-lauthentification-multifacteur-et-aux-mots-de-passe" target="_blank" rel="noopener">ANSSI : recommandations sur le MFA et les mots de passe ↗</a>
+          <a class="vb-link" href="https://www.cnil.fr/fr/recommandation-mfa" target="_blank" rel="noopener">CNIL : recommandation sur le MFA ↗</a>
+        </div>
+      </details>
+      <details class="veille-block reveal">
+        <summary><span class="skill-icon">🔑</span><span class="vb-title">3. Vers un MFA plus robuste<small>Clés physiques et passkeys</small></span></summary>
+        <div class="vb-body">
+          <p>Les standards FIDO (clés de sécurité, passkeys) remplacent le mot de passe par une cryptographie liée au site : ils résistent au phishing, ce que ne font ni le SMS ni les codes à saisir.</p>
+          <a class="vb-link" href="https://fidoalliance.org/how-fido-works/" target="_blank" rel="noopener">FIDO Alliance : comment fonctionne FIDO ↗</a>
+          <a class="vb-link" href="https://fidoalliance.org/passkeys/" target="_blank" rel="noopener">FIDO Alliance : les passkeys ↗</a>
+        </div>
+      </details>
+      <details class="veille-block reveal">
+        <summary><span class="skill-icon">🏢</span><span class="vb-title">Conclusion<small>Ce que j'en retiens pour l'entreprise</small></span></summary>
+        <div class="vb-body">
+          <p>Le Zero Trust est une démarche, pas un produit : le MFA en est une brique concrète. Pour qu'il soit adopté, il doit rester simple pour les utilisateurs, d'où l'importance de l'accompagnement et de la communication, que je pratique chez Viessmann.</p>
+        </div>
+      </details>
+    </div>
+    <h3 class="veille-sub reveal">Mes sources</h3>
+    <div class="veille-sources reveal">
+      <a href="https://cyber.gouv.fr/sites/default/files/2021/04/anssi-avis_scientifiques_et_techniques-modele_zero_trust.pdf" target="_blank" rel="noopener"><strong>ANSSI</strong><span>Avis sur le modèle Zero Trust</span></a>
+      <a href="https://cyber.gouv.fr/publications/recommandations-relatives-lauthentification-multifacteur-et-aux-mots-de-passe" target="_blank" rel="noopener"><strong>ANSSI</strong><span>Recommandations MFA et mots de passe</span></a>
+      <a href="https://www.cnil.fr/fr/recommandation-mfa" target="_blank" rel="noopener"><strong>CNIL</strong><span>Recommandation sur le MFA</span></a>
+      <a href="https://fidoalliance.org/how-fido-works/" target="_blank" rel="noopener"><strong>FIDO Alliance</strong><span>Comment fonctionne FIDO</span></a>
+      <a href="https://fidoalliance.org/passkeys/" target="_blank" rel="noopener"><strong>FIDO Alliance</strong><span>Les passkeys</span></a>
+      <a href="https://www.it-connect.fr/" target="_blank" rel="noopener"><strong>IT-Connect</strong><span>Actualité informatique</span></a>
     </div>
     <div class="veille-action reveal">
-      <!-- QUAND TA SYNTHÈSE SERA PRÊTE : remplace la ligne ci-dessous par
-           <a href="veille-technologique.pdf" target="_blank" rel="noopener" class="timeline-btn">📄 Voir ma synthèse de veille</a>
-           et mets le PDF à côté de index.html -->
-      <span class="timeline-btn disabled">📄 Synthèse de veille bientôt disponible</span>
+      <a href="veille-technologique.pdf" target="_blank" rel="noopener" class="timeline-btn">📄 Voir mon dossier de veille (PDF)</a>
     </div>
   </section>
 
